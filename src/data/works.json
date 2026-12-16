@@ -1185,31 +1185,31 @@
       "size": "Set of 4 small square canvases",
       "year": "2026",
       "framing": "Unframed",
-      "image": "christmas-edition-cdd6d1.webp",
+      "image": "christmas-edition-19b6f8.webp",
       "w": 1400,
       "h": 1400,
-      "alt": "Four small square Christmas paintings arranged on white: a green Christmas tree on coral pink, three striped baubles in red, green and gold on snowy blue, two red candles with a flame on yellow and sky blue, and two wrapped gifts with gold ribbon on bright green",
+      "alt": "Four small square Christmas paintings in a grid: a green Christmas tree on coral pink, three striped baubles in red, green and gold on snowy blue, two red candles with a flame on yellow and sky blue, and two wrapped gifts with gold ribbon on bright green",
       "note": "A little Christmas set, sold together: a tree, three baubles, a lit candle and a stack of presents, each on its own small canvas in bright, happy colours. Hang them as a row of four, a square of four, or spread them around the house for the season.",
       "details": [
         {
           "label": "The tree",
-          "origin": "13% 13%",
-          "scale": 2.55
+          "origin": "0% 0%",
+          "scale": 2.1
         },
         {
           "label": "The baubles",
-          "origin": "87% 13%",
-          "scale": 2.55
+          "origin": "100% 0%",
+          "scale": 2.1
         },
         {
           "label": "The candle",
-          "origin": "13% 87%",
-          "scale": 2.55
+          "origin": "0% 100%",
+          "scale": 2.1
         },
         {
           "label": "The gifts",
-          "origin": "87% 87%",
-          "scale": 2.55
+          "origin": "100% 100%",
+          "scale": 2.1
         }
       ],
       "frameSize": "none"
