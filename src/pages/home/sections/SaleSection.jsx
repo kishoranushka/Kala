@@ -9,7 +9,7 @@ import SalePrice, { SaleTag } from '@/components/art/Price';
 /* newest first, at most four in the banner */
 const ON_SALE = WORKS.filter(onSale).reverse();
 
-/* The launch-sale banner under the hero. Only while the sale runs (VITE_SALE_ON) and something is on sale. */
+/* The sale banner under the hero. Only while the sale runs (VITE_SALE_ON) and something is on sale. */
 export default function SaleSection() {
   if (!ON_SALE.length) return null;
   const ends = saleEndsLabel();
@@ -36,7 +36,7 @@ export default function SaleSection() {
                 <span className="mt-3 block text-[clamp(38px,4.4vw,60px)] leading-[1.05] text-sale-on-dark italic">off every original.</span>
               </h2>
               <p data-cap className="mt-7 mb-0 max-w-[40ch] text-[17px]/[28px] text-on-primary-soft">
-                To celebrate the launch of KALA, every painting you can buy online is {half ? 'half price' : `${SALE.percent}% off`}. Each one is the only one
+                {SALE.reason}, every painting you can buy online is {half ? 'half price' : `${SALE.percent}% off`}. Each one is the only one
                 there is, so the first to check out takes it home.
               </p>
               <div data-cap className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -5,6 +5,8 @@
      VITE_SALE_PERCENT  discount in percent, 1–90 (default 50)
      VITE_SALE_ENDS     optional end, ISO date-time, e.g. 2026-11-30T23:59:59+05:30. After it the sale switches off by itself.
      VITE_SALE_NAME     optional label (default "Launch sale")
+     VITE_SALE_REASON   optional opening of the home banner sentence (default "To celebrate the launch of KALA"),
+                        e.g. "For Christmas and the New Year"
 
    Set them in .env.local for local work and in Vercel → Settings → Environment Variables for the live site.
    The site reads them at build time, so after changing them in Vercel, redeploy. The API (/api/order) uses the
@@ -24,6 +26,7 @@ export const SALE = {
   enabled: /^(true|1|yes|on)$/i.test(env('VITE_SALE_ON')),
   percent,
   name: env('VITE_SALE_NAME') || 'Launch sale',
+  reason: env('VITE_SALE_REASON') || 'To celebrate the launch of KALA',
   endsAt: Number.isFinite(endsAt) ? endsAt : null,
 };
 

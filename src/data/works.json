@@ -48,7 +48,7 @@
       "medium": "Acrylic",
       "size": "A3",
       "year": "2021",
-      "framing": "Canvas",
+      "framing": "Unframed",
       "image": "krishna-and-radha.webp",
       "w": 969,
       "h": 1190,
@@ -136,7 +136,7 @@
       "medium": "Acrylic",
       "size": "A3",
       "year": "2020",
-      "framing": "Glass",
+      "framing": "Wooden frame with Glass",
       "archiveNo": "009",
       "image": "ganesha.webp",
       "w": 834,
@@ -604,7 +604,7 @@
       "medium": "Acrylic on wood",
       "size": "Custom",
       "year": "2024",
-      "framing": "Wood",
+      "framing": "unframed",
       "image": "happy-cat.webp",
       "w": 1222,
       "h": 1400,
@@ -832,11 +832,11 @@
       "title": "Shiva in Blue",
       "collection": "devotional",
       "status": "available",
-      "price": "2499",
+      "price": "₹ 2,499",
       "medium": "Acrylic on canvas",
       "size": "25 * 30",
       "year": "2020",
-      "framing": "Canvas",
+      "framing": "Unframed",
       "image": "shiva-in-blue.webp",
       "w": 912,
       "h": 1105,
@@ -890,11 +890,11 @@
       "title": "Buddha in Green",
       "collection": "devotional",
       "status": "available",
-      "price": "4499",
+      "price": "₹ 4,499",
       "medium": "Acrylic on canvas",
       "size": "A3",
       "year": "2023",
-      "framing": "Canvas",
+      "framing": "Unframed",
       "image": "buddha-in-green.webp",
       "w": 1069,
       "h": 1400,
@@ -1152,7 +1152,7 @@
       "collection": "mandala",
       "status": "available",
       "price": "₹ 199",
-      "medium": "Acrylic dots on a round board",
+      "medium": "Acrylic dots on a black thick paper",
       "size": "Round",
       "year": "",
       "framing": "Unframed",
@@ -1173,6 +1173,46 @@
           "scale": 2.4
         }
       ]
+    },
+    {
+      "id": "christmas-edition",
+      "plate": "39",
+      "title": "Christmas Edition (Set of 4)",
+      "collection": "small",
+      "status": "available",
+      "price": "₹ 1,600",
+      "medium": "Acrylic on canvas board",
+      "size": "Set of 4 small square canvases",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-edition-cdd6d1.webp",
+      "w": 1400,
+      "h": 1400,
+      "alt": "Four small square Christmas paintings arranged on white: a green Christmas tree on coral pink, three striped baubles in red, green and gold on snowy blue, two red candles with a flame on yellow and sky blue, and two wrapped gifts with gold ribbon on bright green",
+      "note": "A little Christmas set, sold together: a tree, three baubles, a lit candle and a stack of presents, each on its own small canvas in bright, happy colours. Hang them as a row of four, a square of four, or spread them around the house for the season.",
+      "details": [
+        {
+          "label": "The tree",
+          "origin": "13% 13%",
+          "scale": 2.55
+        },
+        {
+          "label": "The baubles",
+          "origin": "87% 13%",
+          "scale": 2.55
+        },
+        {
+          "label": "The candle",
+          "origin": "13% 87%",
+          "scale": 2.55
+        },
+        {
+          "label": "The gifts",
+          "origin": "87% 87%",
+          "scale": 2.55
+        }
+      ],
+      "frameSize": "none"
     }
   ]
 }
