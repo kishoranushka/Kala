@@ -169,7 +169,7 @@
 
 ### 2026-12-16 — Christmas & New Year sale + Christmas Edition set (`bd070aa`, live)
 - Sale on via env (Vercel production + `.env.local`): `VITE_SALE_ON=true`, `PERCENT=25`, `NAME="Christmas & New Year sale"`, new `VITE_SALE_REASON="For Christmas and the New Year"` (opening of the home banner sentence; default = launch text), `ENDS=2027-01-01T23:59:59+05:30` (switches off by itself; a redeploy after that removes the banners from pre-rendered pages).
-- New work `christmas-edition` (plate 39, Small Works, ₹1,600 → ₹1,200 in the sale, `frameSize: none`): 4 small canvases cut from one photo (OpenCV GrabCut quad + perspective warp, scratchpad venv) and laid out 2×2 on white with soft shadows, 1400×1400. Detail views crop each canvas (origins 13%/87%, scale 2.55). Added straight to Supabase by a scratchpad script.
+- New work `christmas-edition` (plate 39, Small Works, ₹1,600 → ₹1,200 in the sale, `frameSize: none`): 4 small canvases cut from one photo (OpenCV GrabCut quad + perspective warp, scratchpad venv) and laid out 2×2 on a transparent background (user rejected the white version), edge to edge, 56px gaps, 1400×1400. Detail views crop each canvas (origins 0%/100%, scale 2.1). Added straight to Supabase by a scratchpad script.
 - Gotcha: piping a value from PowerShell into `vercel env add` stores a BOM + CRLF. Write the value to a file with `[IO.File]::WriteAllText` and use `cmd /c "vercel env add K production < file"`.
 - **Artist to check:** set title, medium ("Acrylic on canvas board"), size ("Set of 4 small square canvases"), year 2026.
 
