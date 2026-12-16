@@ -167,7 +167,15 @@
 - Copy updated: policies (UPDATED 22 Nov), FAQ (+ framing Q), artwork disclosures, order page, SEO copy/meta (Offer shippingRate per painting), llms, og.mjs text (shop/order OG images still show old text until `npm run og -- shop order`).
 - Currently every frameable buyable work resolves to small (₹120); none auto-large. Bookmarks + dot mandala are frameable by default — artist can set "Don't offer" in /admin.
 
+### 2026-12-16 — Christmas & New Year sale + Christmas Edition set (`bd070aa`, live)
+- Sale on via env (Vercel production + `.env.local`): `VITE_SALE_ON=true`, `PERCENT=25`, `NAME="Christmas & New Year sale"`, new `VITE_SALE_REASON="For Christmas and the New Year"` (opening of the home banner sentence; default = launch text), `ENDS=2027-01-01T23:59:59+05:30` (switches off by itself; a redeploy after that removes the banners from pre-rendered pages).
+- New work `christmas-edition` (plate 39, Small Works, ₹1,600 → ₹1,200 in the sale, `frameSize: none`): 4 small canvases cut from one photo (OpenCV GrabCut quad + perspective warp, scratchpad venv) and laid out 2×2 on white with soft shadows, 1400×1400. Detail views crop each canvas (origins 13%/87%, scale 2.55). Added straight to Supabase by a scratchpad script.
+- Gotcha: piping a value from PowerShell into `vercel env add` stores a BOM + CRLF. Write the value to a file with `[IO.File]::WriteAllText` and use `cmd /c "vercel env add K production < file"`.
+- **Artist to check:** set title, medium ("Acrylic on canvas board"), size ("Set of 4 small square canvases"), year 2026.
+
 ## Open / Next up
+
+- **Sale ends 1 Jan 2027:** after that, set `VITE_SALE_ON=false` in Vercel and redeploy (so pre-rendered SEO pages drop the sale price too).
 
 - **Framing/delivery:** artist to review which paintings offer framing (and large vs small) in /admin.
 
@@ -207,6 +215,7 @@
 
 ## Session log
 
+- 2026-12-16 — Christmas & New Year sale (25% off, until 1 Jan) + Christmas Edition set of 4 (₹1,600) on white. Committed `bd070aa`, pushed, verified live.
 - 2026-11-22 — Delivery ₹50 below ₹1,499 (free above) + optional framing (₹120/₹400) across cart, API, Shiprocket, emails, admin, policies, SEO. Mocked checkout test passes. Committed `57c9082`, pushed, production verified.
 - 2026-11-21 — Shop grid ignored admin prices: router now created after the live catalogue loads; deploy-hook timeout 8 → 25 s. Committed + pushed.
 - 2026-11-21 — Added 9 paintings (cropped, straightened, 3 re-oriented) to Supabase; live after deploy-hook rebuild. Prices still to set.
