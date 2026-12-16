@@ -15,6 +15,7 @@ export default function SaleSection() {
   const ends = saleEndsLabel();
   const shown = ON_SALE.slice(0, 4);
   const half = SALE.percent === 50;
+  const single = shown.length === 1;
 
   return (
     <section aria-labelledby="sale-h" className="relative z-2 -mt-[clamp(0px,4vw,56px)] pb-[clamp(96px,11vw,150px)] max-lg:mt-0">
@@ -33,21 +34,28 @@ export default function SaleSection() {
                   {SALE.percent}
                   <span className="ml-1 text-[.55em]">%</span>
                 </span>
-                <span className="mt-3 block text-[clamp(38px,4.4vw,60px)] leading-[1.05] text-sale-on-dark italic">off every original.</span>
+                <span className="mt-3 block text-[clamp(38px,4.4vw,60px)] leading-[1.05] text-sale-on-dark italic">
+                  off {SALE.only ? SALE.scope : 'every original'}.
+                </span>
               </h2>
               <p data-cap className="mt-7 mb-0 max-w-[40ch] text-[17px]/[28px] text-on-primary-soft">
-                {SALE.reason}, every painting you can buy online is {half ? 'half price' : `${SALE.percent}% off`}. Each one is the only one
-                there is, so the first to check out takes it home.
+                {SALE.reason}, {SALE.only ? SALE.scope : 'every painting you can buy online'} is {half ? 'half price' : `${SALE.percent}% off`}.{' '}
+                {single ? 'There is only one, so the first to check out takes it home.' : 'Each one is the only one there is, so the first to check out takes it home.'}
               </p>
               <div data-cap className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button variant="light" to="/shop?available" arrow data-magnetic>
-                  Shop the sale
+                <Button variant="light" to={SALE.link} arrow data-magnetic>
+                  {single ? 'See it' : 'Shop the sale'}
                 </Button>
                 <span className="text-[13px]/5 text-on-primary-muted">Free delivery in India from {FREE_FROM_TEXT} · Secure UPI, card or netbanking</span>
               </div>
             </div>
 
-            <ul data-stagger aria-label="On sale now" className="col-[7/13] m-0 grid list-none grid-cols-2 gap-5 p-0 max-lg:col-span-full max-sm:gap-3.5">
+            <ul data-stagger aria-label="On sale now" className={
+                single
+                  ? 'col-[8/13] m-0 grid list-none grid-cols-1 p-0 max-lg:col-span-full max-lg:w-full max-lg:max-w-[440px]'
+                  : 'col-[7/13] m-0 grid list-none grid-cols-2 gap-5 p-0 max-lg:col-span-full max-sm:gap-3.5'
+              }
+            >
               {shown.map((w, i) => (
                 <li key={w.id} className={i % 2 ? 'translate-y-8 max-sm:translate-y-0' : undefined}>
                   <Link to={`/artwork/${w.id}`} data-cursor="view" aria-label={`View ${w.title}`} className="group block text-on-primary no-underline hover:text-on-primary">

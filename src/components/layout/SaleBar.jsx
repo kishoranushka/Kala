@@ -31,7 +31,7 @@ export default function SaleBar() {
   return (
     <Link
       ref={ref}
-      to="/shop?available"
+      to={SALE.link}
       data-sale-bar
       className="group relative z-51 block bg-sale text-on-primary no-underline hover:text-on-primary"
     >
@@ -40,7 +40,7 @@ export default function SaleBar() {
         <span>
           <b className="font-bold tracking-[.08em] uppercase">{SALE.name}</b>
           <span className="mx-2 opacity-70">·</span>
-          {SALE.percent}% off every available original
+          {SALE.percent}% off {SALE.scope}
           {ends && <span className="max-sm:hidden"> · until {ends}</span>}
         </span>
         <span className="inline-flex items-center gap-1.5 border-b border-current max-xs:hidden">

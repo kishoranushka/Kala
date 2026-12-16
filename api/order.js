@@ -81,7 +81,7 @@ export default async function handler(req, res) {
   const wantFrame = new Set(Array.isArray(body.frames) ? body.frames.slice(0, MAX_WORKS).map((id) => clean(id, 60)) : []);
   const lines = works.map((w) => {
     const full = rupees(w.price);
-    const price = discounted(full, now);
+    const price = discounted(full, now, w.id);
     const frame = wantFrame.has(w.id) ? framePrice(w) : 0;
     return { id: w.id, title: w.title, price, ...(price < full ? { full } : {}), ...(frame ? { frame } : {}) };
   });

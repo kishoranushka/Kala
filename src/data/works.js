@@ -129,7 +129,7 @@ export const formatINR = (n) => `₹ ${Number(n).toLocaleString('en-IN')}`;
 /* can be bought online: available and has a real price */
 export const isBuyable = (w) => w.status === 'available' && priceValue(w) >= 1;
 /* what the buyer pays today (the sale price while a sale runs) */
-export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w)) : priceValue(w));
+export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id) : priceValue(w));
 /* a buyable work whose price is cut right now */
 export const onSale = (w) => isBuyable(w) && payValue(w) < priceValue(w);
 /* the cart's money: paintings at today's price, the frames asked for (only where offered), delivery.

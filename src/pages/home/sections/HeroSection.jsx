@@ -59,13 +59,13 @@ export default function HeroSection() {
           {saleActive() ? (
             <p data-intro className="m-0">
               <Link
-                to="/shop?available"
+                to={SALE.link}
                 className="group inline-flex items-center gap-2.5 rounded-full border border-sale/30 bg-surface/85 py-1.5 pr-4 pl-1.5 text-[13px]/[18px] font-semibold tracking-[.02em] text-primary no-underline hover:text-primary"
               >
                 <span className="shrink-0 rounded-full bg-sale px-2.5 py-1 text-[11px]/[14px] font-bold tracking-[.08em] whitespace-nowrap text-on-primary uppercase">{SALE.percent}% off</span>
                 <span className="whitespace-nowrap">
                   {SALE.name}
-                  <span className="max-sm:hidden"> · every available original</span>
+                  <span className="max-sm:hidden"> · {SALE.scope}</span>
                 </span>
                 <Icon name="arrow" size={15} strokeWidth={1.8} className="shrink-0 transition-transform duration-500 ease-gallery group-hover:translate-x-1" />
               </Link>

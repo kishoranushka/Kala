@@ -18,7 +18,7 @@ export const normalizeStatus = (s) => {
 export const priceValue = (w) => Number(String(w?.price ?? '').replace(/[^\d.]/g, '')) || 0;
 export const isBuyable = (w) => w.status === 'available' && priceValue(w) >= 1;
 /* today's price (the sale price while the sale env is on) */
-export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w)) : priceValue(w));
+export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id) : priceValue(w));
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 /* "₹1,000 (was ₹2,000, 50% off)" during a sale, else "₹2,000" */
 const priceText = (w) => (payValue(w) < priceValue(w) ? `${inr(payValue(w))} (was ${inr(priceValue(w))}, ${SALE.percent}% off)` : inr(priceValue(w)));

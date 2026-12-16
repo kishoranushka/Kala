@@ -108,7 +108,9 @@ export default function ShopPage() {
                 <p data-intro className="mt-6 mb-0 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-ui bg-sale-wash px-4 py-3 text-sm/[22px] max-sm:mt-4 max-sm:px-3 max-sm:py-2 max-sm:text-[13px]/5">
                   <span className="rounded-full bg-sale px-2.5 py-0.5 text-[11px]/[18px] font-bold tracking-[.08em] text-on-primary uppercase">{SALE.percent}% off</span>
                   <span>
-                    <b className="font-bold text-sale">{SALE.name}:</b> every original you can buy online is {SALE.percent}% off, saving you up to {formatINR(BEST_SAVING)}
+                    <b className="font-bold text-sale">{SALE.name}:</b> {SALE.only ? SALE.scope : 'every original you can buy online'} is {SALE.percent}% off, saving
+                    you {SALE_WORKS.length > 1 ? 'up to ' : ''}
+                    {formatINR(BEST_SAVING)}
                     {saleEndsLabel() ? `, until ${saleEndsLabel()}` : ''}.
                   </span>
                 </p>
