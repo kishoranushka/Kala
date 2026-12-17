@@ -41,7 +41,7 @@
       "num": "VI",
       "title": "Christmas Edition",
       "lead": "christmas-edition",
-      "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line and a single snowflake. Bright, happy and made to hang up every December."
+      "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line, a single snowflake and a lamp post dressed in holly. Bright, happy and made to hang up every December."
     }
   ],
   "works": [
@@ -1189,7 +1189,7 @@
       "status": "available",
       "price": "₹ 1,600",
       "medium": "Acrylic on canvas board",
-      "size": "Set of 4 small square canvases",
+      "size": "Set of 4, each 4 × 4 in",
       "year": "2026",
       "framing": "Unframed",
       "image": "christmas-edition-19b6f8.webp",
@@ -1229,7 +1229,7 @@
       "status": "available",
       "price": "₹ 600",
       "medium": "Acrylic on canvas board",
-      "size": "Small square canvas",
+      "size": "4 × 4 in",
       "year": "2026",
       "framing": "Unframed",
       "image": "christmas-stockings-ad9558.webp",
@@ -1258,7 +1258,7 @@
       "status": "available",
       "price": "₹ 500",
       "medium": "Acrylic on canvas board",
-      "size": "Small square canvas",
+      "size": "4 × 4 in",
       "year": "2026",
       "framing": "Unframed",
       "image": "christmas-snowflake-ca3bb2.webp",
@@ -1275,6 +1275,35 @@
         {
           "label": "Snow",
           "origin": "50% 85%",
+          "scale": 2.2
+        }
+      ]
+    },
+    {
+      "id": "christmas-lamppost",
+      "plate": "42",
+      "title": "Lamplight & Holly",
+      "collection": "christmas",
+      "status": "available",
+      "price": "₹ 700",
+      "medium": "Acrylic on canvas board",
+      "size": "4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-lamppost-81dbc4.webp",
+      "w": 844,
+      "h": 844,
+      "alt": "An old-fashioned street lamp glowing yellow, its post wrapped in a green holly garland with a big red bow, against soft brushstrokes of pink, grey and white",
+      "note": "A street lamp lit on a winter evening, its post dressed in a holly garland and a big red bow. The background is loose strokes of pink, grey and white, like snow falling past the light.",
+      "details": [
+        {
+          "label": "The lamp",
+          "origin": "55% 35%",
+          "scale": 2.2
+        },
+        {
+          "label": "The bow",
+          "origin": "55% 75%",
           "scale": 2.2
         }
       ]
