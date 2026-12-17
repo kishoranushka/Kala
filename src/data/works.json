@@ -1184,7 +1184,7 @@
     {
       "id": "christmas-edition",
       "plate": "39",
-      "title": "Christmas Edition I: Merry & Bright",
+      "title": "Merry & Bright",
       "collection": "christmas",
       "status": "available",
       "price": "₹ 1,600",
@@ -1224,7 +1224,7 @@
     {
       "id": "christmas-stockings",
       "plate": "40",
-      "title": "Christmas Edition II: Stockings on the Line",
+      "title": "Hung with Care",
       "collection": "christmas",
       "status": "available",
       "price": "₹ 600",
@@ -1232,9 +1232,9 @@
       "size": "Small square canvas",
       "year": "2026",
       "framing": "Unframed",
-      "image": "christmas-stockings-b4fb93.webp",
-      "w": 618,
-      "h": 618,
+      "image": "christmas-stockings-ad9558.webp",
+      "w": 604,
+      "h": 604,
       "alt": "Three Christmas stockings hanging from a golden string on a bright lime-green background: one with red and white stripes, one yellow with red dots and a green cuff, and a plain red one with a yellow heel and toe",
       "note": "Three stockings pegged on a line, waiting to be filled: one striped, one spotty, one plain red with yellow toes. Painted on bright lime green so it lights up a shelf or a door all season.",
       "details": [
@@ -1253,7 +1253,7 @@
     {
       "id": "christmas-snowflake",
       "plate": "41",
-      "title": "Christmas Edition III: Snowflake",
+      "title": "Let It Snow",
       "collection": "christmas",
       "status": "available",
       "price": "₹ 500",
@@ -1261,9 +1261,9 @@
       "size": "Small square canvas",
       "year": "2026",
       "framing": "Unframed",
-      "image": "christmas-snowflake-e6639c.webp",
-      "w": 617,
-      "h": 617,
+      "image": "christmas-snowflake-ca3bb2.webp",
+      "w": 605,
+      "h": 605,
       "alt": "A large white snowflake painted over a sky that fades from deep indigo to blue to white, with small white dots of falling snow",
       "note": "One big snowflake drawn in white over a winter sky that fades from deep indigo down to a snowy white ground, with flecks of snow all around it.",
       "details": [
