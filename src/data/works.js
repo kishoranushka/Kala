@@ -118,7 +118,9 @@ export const STUDIO = {
 /* ------------------------------------------------------------------ helpers */
 export const getWork = (id) => worksById.get(id);
 export const getCollection = (id) => collectionsById.get(id);
-export const worksIn = (collectionId) => WORKS.filter((w) => w.collection === collectionId);
+/* a work's own collection, or one it is also listed in (`also: [id…]`, e.g. a print set shown with the paintings) */
+export const inCollection = (w, collectionId) => w.collection === collectionId || (Array.isArray(w.also) && w.also.includes(collectionId));
+export const worksIn = (collectionId) => WORKS.filter((w) => inCollection(w, collectionId));
 export const availableWorks = () => WORKS.filter((w) => w.status === 'available');
 
 export const isAvailable = (w) => w.status === 'available';

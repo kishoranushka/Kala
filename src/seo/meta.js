@@ -40,7 +40,7 @@ export function createSeo({ data, copy, imageUrl = () => null, ogImage = (key) =
   const collections = data.collections;
   const workById = new Map(works.map((w) => [w.id, w]));
   const collById = new Map(collections.map((c) => [c.id, c]));
-  const worksIn = (id) => works.filter((w) => w.collection === id);
+  const worksIn = (id) => works.filter((w) => w.collection === id || (Array.isArray(w.also) && w.also.includes(id)));
 
   const ID = { org: `${BASE}/#organization`, artist: `${BASE}/artist#anushka-kishor`, site: `${BASE}/#website` };
 

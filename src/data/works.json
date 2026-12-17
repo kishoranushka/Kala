@@ -1347,7 +1347,7 @@
     {
       "id": "christmas-prints",
       "plate": "44",
-      "title": "Christmas Edition: Set of 8 Prints",
+      "title": "Prints (Set of 8)",
       "collection": "prints",
       "status": "available",
       "price": "₹ 500",
@@ -1359,7 +1359,7 @@
       "w": 1398,
       "h": 686,
       "alt": "Eight small square Christmas paintings in two rows: a tree on coral pink, three striped baubles on blue, red candles on yellow and sky blue, two wrapped gifts on green, three stockings on a line on lime green, a white snowflake on an indigo sky, a lamp post wrapped in holly with a red bow, and a red-and-white candy cane on cream",
-      "note": "All eight of my Christmas Edition paintings as prints, each the same 4 × 4 in as the canvases: the tree, the baubles, the candle, the gifts, Happiness Inside, A Wish, Lamplight & Holly and Christmas Candy. Pin them in a row, tuck them into cards, or frame your favourites.",
+      "note": "All eight of my Christmas paintings as prints, each the same 4 × 4 in as the canvases: the tree, the baubles, the candle, the gifts, Happiness Inside, A Wish, Lamplight & Holly and Christmas Candy. Pin them in a row, tuck them into cards, or frame your favourites.",
       "details": [
         {
           "label": "Tree & baubles",
@@ -1389,7 +1389,10 @@
         "height": 3,
         "length": 20,
         "weight": 0.25
-      }
+      },
+      "also": [
+        "christmas"
+      ]
     }
   ]
 }

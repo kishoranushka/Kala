@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import cx from '@/utils/cx';
-import { COLLECTIONS, STATUS, WORKS, formatINR, getWork, isBuyable, onSale, payValue, priceValue } from '@/data/works';
+import { COLLECTIONS, STATUS, WORKS, formatINR, getWork, inCollection, isBuyable, onSale, payValue, priceValue } from '@/data/works';
 import { SALE, saleEndsLabel } from '@/data/sale';
 import { useMotionApi } from '@/motion/MotionContext';
 import ShopCard from '@/components/art/ShopCard';
@@ -23,7 +23,7 @@ const SALE_WORKS = WORKS.filter(onSale);
 const BEST_SAVING = Math.max(0, ...SALE_WORKS.map((w) => priceValue(w) - payValue(w)));
 const CHIPS = [{ id: 'all', title: 'All' }, ...COLLECTIONS].map((c) => ({
   ...c,
-  count: c.id === 'all' ? WORKS.length : WORKS.filter((w) => w.collection === c.id).length,
+  count: c.id === 'all' ? WORKS.length : WORKS.filter((w) => inCollection(w, c.id)).length,
 }));
 const FEATURED = ['cat', 'sunflower', 'buddha'].map(getWork);
 const AVAILABLE = WORKS.filter((w) => w.status === 'available').length;
@@ -64,7 +64,7 @@ export default function ShopPage() {
   /* /shop?available opens with "available only" on (the sale banners link here) */
   const [params] = useSearchParams();
   const [availOnly, setAvailOnly] = useState(() => params.has('available'));
-  const cards = useMemo(() => SORTED.filter((w) => (col === 'all' || w.collection === col) && (!availOnly || w.status === 'available')), [col, availOnly]);
+  const cards = useMemo(() => SORTED.filter((w) => (col === 'all' || inCollection(w, col)) && (!availOnly || w.status === 'available')), [col, availOnly]);
   const reset = () => {
     setCol('all');
     setAvailOnly(false);
