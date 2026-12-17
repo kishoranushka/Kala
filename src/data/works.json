@@ -41,7 +41,7 @@
       "num": "VI",
       "title": "Christmas Edition",
       "lead": "christmas-edition",
-      "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line, a single snowflake and a lamp post dressed in holly. Bright, happy and made to hang up every December."
+      "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line, a single snowflake, a lamp post dressed in holly and a candy cane. Bright, happy and made to hang up every December."
     }
   ],
   "works": [
@@ -1305,6 +1305,35 @@
           "label": "The bow",
           "origin": "55% 75%",
           "scale": 2.2
+        }
+      ]
+    },
+    {
+      "id": "christmas-candy-cane",
+      "plate": "43",
+      "title": "Peppermint & Gold",
+      "collection": "christmas",
+      "status": "available",
+      "price": "₹ 400",
+      "medium": "Acrylic on canvas",
+      "size": "4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-candy-cane-f92050.webp",
+      "w": 676,
+      "h": 676,
+      "alt": "A red and white striped candy cane outlined in gold on a soft cream and blush-pink background with gold and white paint splatters and gold drips in the top corner",
+      "note": "A single candy cane in red and white stripes, traced in gold, on a soft cream and blush background flecked with gold and white. Small, sweet and warm, for a shelf, a desk or a gift.",
+      "details": [
+        {
+          "label": "The crook",
+          "origin": "50% 30%",
+          "scale": 2.2
+        },
+        {
+          "label": "Gold flecks",
+          "origin": "15% 20%",
+          "scale": 2.4
         }
       ]
     }
