@@ -35,6 +35,13 @@
       "title": "Small Works",
       "lead": "cat",
       "intro": "Little canvases, sketchbook spreads and paintings on wood, made in between the bigger pieces. Quick, personal and sometimes a joke: a sunflower, a very happy cat, a figure escaping through the Esc key."
+    },
+    {
+      "id": "christmas",
+      "num": "VI",
+      "title": "Christmas Edition",
+      "lead": "christmas-edition",
+      "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line and a single snowflake. Bright, happy and made to hang up every December."
     }
   ],
   "works": [
@@ -1178,7 +1185,7 @@
       "id": "christmas-edition",
       "plate": "39",
       "title": "Christmas Edition I: Merry & Bright",
-      "collection": "small",
+      "collection": "christmas",
       "status": "available",
       "price": "₹ 1,600",
       "medium": "Acrylic on canvas board",
@@ -1213,6 +1220,64 @@
         }
       ],
       "frameSize": "none"
+    },
+    {
+      "id": "christmas-stockings",
+      "plate": "40",
+      "title": "Christmas Edition II: Stockings on the Line",
+      "collection": "christmas",
+      "status": "available",
+      "price": "₹ 600",
+      "medium": "Acrylic on canvas board",
+      "size": "Small square canvas",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-stockings-b4fb93.webp",
+      "w": 618,
+      "h": 618,
+      "alt": "Three Christmas stockings hanging from a golden string on a bright lime-green background: one with red and white stripes, one yellow with red dots and a green cuff, and a plain red one with a yellow heel and toe",
+      "note": "Three stockings pegged on a line, waiting to be filled: one striped, one spotty, one plain red with yellow toes. Painted on bright lime green so it lights up a shelf or a door all season.",
+      "details": [
+        {
+          "label": "Detail I",
+          "origin": "50% 40%",
+          "scale": 2.2
+        },
+        {
+          "label": "Detail II",
+          "origin": "50% 70%",
+          "scale": 2.2
+        }
+      ]
+    },
+    {
+      "id": "christmas-snowflake",
+      "plate": "41",
+      "title": "Christmas Edition III: Snowflake",
+      "collection": "christmas",
+      "status": "available",
+      "price": "₹ 500",
+      "medium": "Acrylic on canvas board",
+      "size": "Small square canvas",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-snowflake-e6639c.webp",
+      "w": 617,
+      "h": 617,
+      "alt": "A large white snowflake painted over a sky that fades from deep indigo to blue to white, with small white dots of falling snow",
+      "note": "One big snowflake drawn in white over a winter sky that fades from deep indigo down to a snowy white ground, with flecks of snow all around it.",
+      "details": [
+        {
+          "label": "The centre",
+          "origin": "50% 50%",
+          "scale": 2.4
+        },
+        {
+          "label": "Snow",
+          "origin": "50% 85%",
+          "scale": 2.2
+        }
+      ]
     }
   ]
 }

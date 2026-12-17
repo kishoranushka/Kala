@@ -255,7 +255,7 @@ export function createSeo({ data, copy, imageUrl = () => null, ogImage = (key) =
       page('CollectionPage', { mainEntity: itemList(m.links.map((l) => ({ path: l.href, name: l.text }))) });
       graph.push(crumbs([['Home', '/'], ['Shop', '/shop']]));
     } else if (path === '/collections') {
-      m.intro = ['Devotional figures, mandalas, portraits, walls and small joyful pieces. Open a chapter to see every work in it, available or not.'];
+      m.intro = ['Devotional figures, mandalas, portraits, walls, small joyful pieces and a Christmas edition. Open a chapter to see every work in it, available or not.'];
       m.links = collections.map(collLink);
       page('CollectionPage', { mainEntity: itemList(collections.map((c) => ({ path: `/collections/${c.id}`, name: c.title }))) });
       graph.push(crumbs([['Home', '/'], ['Collections', '/collections']]));

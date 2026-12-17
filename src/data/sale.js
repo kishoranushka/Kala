@@ -11,6 +11,7 @@
                         Missing/empty = every painting you can buy online.
      VITE_SALE_SCOPE    what is on sale, for banners when VITE_SALE_WORKS is set (e.g. "the Christmas Edition");
                         default "selected originals"
+     VITE_SALE_LINK     optional site path the sale banners open (e.g. "/collections/christmas")
 
    Set them in .env.local for local work and in Vercel → Settings → Environment Variables for the live site.
    The site reads them at build time, so after changing them in Vercel, redeploy. The API (/api/order) uses the
@@ -41,8 +42,10 @@ export const SALE = {
 };
 /* "every available original" / "the Christmas Edition", for banners */
 SALE.scope = SALE.only ? env('VITE_SALE_SCOPE') || 'selected originals' : 'every available original';
-/* where the sale banners link: the painting itself when the sale is on just one, else the shop */
-SALE.link = SALE.only?.length === 1 ? `/artwork/${SALE.only[0]}` : '/shop?available';
+/* where the sale banners link: VITE_SALE_LINK (a site path, e.g. "/collections/christmas"), else the painting itself
+   when the sale is on just one, else the shop */
+const link = env('VITE_SALE_LINK');
+SALE.link = /^\/[a-z0-9/?=&-]*$/i.test(link) ? link : SALE.only?.length === 1 ? `/artwork/${SALE.only[0]}` : '/shop?available';
 
 /* is the sale running right now? */
 export const saleActive = (now = Date.now()) => SALE.enabled && (SALE.endsAt === null || now < SALE.endsAt);

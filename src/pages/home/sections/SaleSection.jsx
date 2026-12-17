@@ -44,7 +44,7 @@ export default function SaleSection() {
               </p>
               <div data-cap className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button variant="light" to={SALE.link} arrow data-magnetic>
-                  {single ? 'See it' : 'Shop the sale'}
+                  {single ? 'See it' : SALE.only ? `See ${SALE.scope}` : 'Shop the sale'}
                 </Button>
                 <span className="text-[13px]/5 text-on-primary-muted">Free delivery in India from {FREE_FROM_TEXT} · Secure UPI, card or netbanking</span>
               </div>
