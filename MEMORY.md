@@ -168,7 +168,7 @@
 - Currently every frameable buyable work resolves to small (₹120); none auto-large. Bookmarks + dot mandala are frameable by default — artist can set "Don't offer" in /admin.
 
 ### 2026-12-16 — Christmas & New Year sale + Christmas Edition set (`bd070aa`, live)
-- Sale on via env (Vercel production + `.env.local`): `VITE_SALE_ON=true`, `PERCENT=25`, `NAME="Christmas & New Year sale"`, new `VITE_SALE_REASON="For Christmas and the New Year"` (opening of the home banner sentence; default = launch text), `ENDS=2027-01-01T23:59:59+05:30` (switches off by itself; a redeploy after that removes the banners from pre-rendered pages).
+- Sale on via env (Vercel production + `.env.local`): `VITE_SALE_ON=true`, `PERCENT=25`, `NAME="Christmas & New Year sale"`, new `VITE_SALE_REASON="For Christmas and the New Year"` (opening of the home banner sentence; default = launch text), `ENDS=2027-01-10T23:59:59+05:30` (was 1 Jan; extended to 10 Jan on 2026-12-17 at the user's request; switches off by itself; a redeploy after that removes the banners from pre-rendered pages).
 - 2026-12-17 (`8436600`): user asked for the sale on the Christmas set only. New env `VITE_SALE_WORKS=christmas-edition` (comma ids; empty = whole shop) checked by `discounted(full, now, id)` / `saleCovers(id)` in sale.js (site, SEO, `/api/order`), and `VITE_SALE_SCOPE="the Christmas Edition"` for banner text. With one work on sale, banners link to its page (`SALE.link`) and the home sale block shows one card. Title is now "Christmas Edition I: Merry & Bright" (id unchanged).
 - 2026-12-17 (`c724554`): new collection `christmas` "Christmas Edition" (chapter VI, lead = christmas-edition; row added to Supabase `collections`, SEO copy in copy.json). The set of 4 moved into it, plus `christmas-stockings` "Christmas Edition II: Stockings on the Line" (plate 40, ₹600) and `christmas-snowflake` "Christmas Edition III: Snowflake" (plate 41, ₹500): single canvases cut from WhatsApp photos (`cut1.py`, ~618px native). All three on sale (`VITE_SALE_WORKS`); new env `VITE_SALE_LINK=/collections/christmas` sends the banners to the collection. Commit messages with quotes: use `git commit -F file` (PowerShell 5.1 breaks quoted args to native exes).
 - 2026-12-17 (later): user asked to drop the "Christmas Edition I/II/III" numbering (the collection already says Christmas Edition): titles now "Merry & Bright", "Hung with Care" (stockings), "Let It Snow" (snowflake); ids unchanged. Stockings + snowflake photos re-cut with hand-picked corners (`clean1.py`: zoomed corners, 6px inset) — the old cut kept the board's dark side edge/shadow; plus a gentle per-row light-falloff flatten. New files `christmas-stockings-ad9558.webp`, `christmas-snowflake-ca3bb2.webp`.
@@ -180,7 +180,7 @@
 
 ## Open / Next up
 
-- **Sale ends 1 Jan 2027:** after that, set `VITE_SALE_ON=false` in Vercel and redeploy (so pre-rendered SEO pages drop the sale price too).
+- **Sale ends 10 Jan 2027 (23:59 IST):** after that, set `VITE_SALE_ON=false` in Vercel and redeploy (so pre-rendered SEO pages drop the sale price too).
 
 - **Framing/delivery:** artist to review which paintings offer framing (and large vs small) in /admin.
 
