@@ -5,7 +5,7 @@
 
 import { FEE_TEXT, FRAME_PRICE, FRAMING_LINE, FREE_FROM_TEXT } from './shipping.js';
 
-export const UPDATED = '22 November 2026';
+export const UPDATED = '17 December 2026';
 
 const EMAIL = 'kishoranushka96@gmail.com';
 const MAIL = `[${EMAIL}](mailto:${EMAIL})`;
@@ -225,7 +225,7 @@ export const POLICIES = {
         id: 'paintings',
         title: 'The paintings',
         body: [
-          'Each painting is a hand-made, one-of-a-kind original; prints are not sold. I describe every work honestly, with its medium, dimensions, year and framing, and photograph it carefully. Colours can still look different on different screens and under different light, and hand-painted surfaces vary. These are not defects.',
+          'Each painting is a hand-made, one-of-a-kind original. The only prints sold are the ones listed as prints (the Christmas Edition print set); they are reproductions of my paintings, not originals, and are described as such. I describe every work honestly, with its medium, dimensions, year and framing, and photograph it carefully. Colours can still look different on different screens and under different light, and hand-painted surfaces vary. These are not defects.',
           'A painting shown as Available can be sold to someone else at any moment until your payment succeeds. Paintings marked Sold, Archive or Inquiry only can’t be bought online.',
         ],
       },

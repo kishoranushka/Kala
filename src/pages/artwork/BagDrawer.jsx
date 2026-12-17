@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { cartTotals, formatINR, getWork, metaLine } from '@/data/works';
+import { cartTotals, formatINR, getWork, kindLabel, metaLine } from '@/data/works';
 import { SALE } from '@/data/sale';
 import SalePrice from '@/components/art/Price';
 import FrameOption from '@/components/art/FrameOption';
@@ -102,7 +102,7 @@ export default function BagDrawer() {
                 <span className="flex flex-col gap-1">
                   <span className="font-display text-xl/6 font-medium">{w.title}</span>
                   <span className="meta">{metaLine(w)}</span>
-                  <span className="meta">Original · quantity 1</span>
+                  <span className="meta">{kindLabel(w)} · quantity 1</span>
                   <FrameOption work={w} className="mt-1.5" />
                 </span>
                 <span className="flex flex-col items-end gap-2">

@@ -1,6 +1,6 @@
 /* POST /api/order — start checkout.
    Body: { works: [id…], frames?: [id…] (works to frame), customer: { name, email, phone, address, city, state, pin, note }, replaces? }
-   Order lines: { id, title, price, full?, frame? } in rupees; delivery = amount − paintings − frames (see src/data/shipping.js).
+   Order lines: { id, title, price, full?, frame?, print? } in rupees (print = a print, not held or sold out); delivery = amount − paintings − frames (see src/data/shipping.js).
    Checks the details, prices the paintings from the catalogue (never trusts the browser), holds them for
    20 minutes so nobody else can buy them mid-payment, saves a pending order and creates the Razorpay order.
    Returns: { orderId, key, razorpayOrderId, amount, currency }
@@ -81,9 +81,9 @@ export default async function handler(req, res) {
   const wantFrame = new Set(Array.isArray(body.frames) ? body.frames.slice(0, MAX_WORKS).map((id) => clean(id, 60)) : []);
   const lines = works.map((w) => {
     const full = rupees(w.price);
-    const price = discounted(full, now, w.id);
+    const price = discounted(full, now, w.id, Boolean(w.print));
     const frame = wantFrame.has(w.id) ? framePrice(w) : 0;
-    return { id: w.id, title: w.title, price, ...(price < full ? { full } : {}), ...(frame ? { frame } : {}) };
+    return { id: w.id, title: w.title, price, ...(price < full ? { full } : {}), ...(frame ? { frame } : {}), ...(w.print ? { print: true } : {}) };
   });
   const totals = orderTotals(lines);
   const amount = totals.total * 100; // paise: paintings + frames + delivery (free from ₹1,499)
@@ -111,7 +111,9 @@ export default async function handler(req, res) {
     await insertOrder({ id: orderId, status: 'pending', works: lines, amount, customer });
     inserted = true;
 
-    const taken = await holdWorks(orderId, lines.map((w) => w.id), HOLD_MINUTES);
+    /* only originals are held: prints never run out */
+    const originals = lines.filter((w) => !w.print).map((w) => w.id);
+    const taken = originals.length ? await holdWorks(orderId, originals, HOLD_MINUTES) : [];
     if (taken?.length) {
       await updateOrder(orderId, { status: 'cancelled', problem: `Already held or sold: ${taken.join(', ')}` });
       const titles = lines.filter((w) => taken.includes(w.id)).map((w) => w.title);

@@ -30,7 +30,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'Does KALA sell prints?',
-    a: 'No. KALA sells original, hand-painted work only. Each painting exists just once, and once it is sold it moves to the archive.',
+    a: 'Only for the Christmas Edition: a set of 8 prints of the Christmas paintings, each 4 × 4 in, for ₹500 the set, on the Prints page. Everything else in the shop is an original, hand-painted work that exists just once.',
   },
 ];
 
@@ -38,7 +38,7 @@ export const HOME_FAQ = [
 export const SHOP_FAQ = [
   {
     q: 'Are these original paintings or prints?',
-    a: 'Every painting in the shop is a one-of-a-kind original, hand-painted by Anushka Kishor. There are no prints or copies, so once a painting is sold it is gone.',
+    a: 'Every painting in the shop is a one-of-a-kind original, hand-painted by Anushka Kishor, so once a painting is sold it is gone. The one exception is clearly marked: a set of 8 Christmas Edition prints (4 × 4 in each, ₹500 the set) in the Prints collection.',
   },
   {
     q: 'How do I pay?',

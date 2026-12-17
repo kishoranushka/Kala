@@ -18,7 +18,7 @@ export const normalizeStatus = (s) => {
 export const priceValue = (w) => Number(String(w?.price ?? '').replace(/[^\d.]/g, '')) || 0;
 export const isBuyable = (w) => w.status === 'available' && priceValue(w) >= 1;
 /* today's price (the sale price while the sale env is on) */
-export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id) : priceValue(w));
+export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id, Boolean(w.print)) : priceValue(w));
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 /* "₹1,000 (was ₹2,000, 50% off)" during a sale, else "₹2,000" */
 const priceText = (w) => (payValue(w) < priceValue(w) ? `${inr(payValue(w))} (was ${inr(priceValue(w))}, ${SALE.percent}% off)` : inr(priceValue(w)));
@@ -48,7 +48,7 @@ export function createSeo({ data, copy, imageUrl = () => null, ogImage = (key) =
   function workCopy(w) {
     const c = copy.works?.[w.id] ?? {};
     const coll = collById.get(w.collection);
-    const kind = /watercolour/i.test(w.medium) ? 'Watercolour Painting' : w.collection === 'murals' ? 'Wall Mural' : 'Original Painting';
+    const kind = w.print ? 'Art Prints' : /watercolour/i.test(w.medium) ? 'Watercolour Painting' : w.collection === 'murals' ? 'Wall Mural' : 'Original Painting';
     const title = c.title || `${w.title}, ${kind}`;
     const facts = [w.medium, isPlaceholder(w.size) ? null : w.size, w.year].filter(Boolean).join(', ');
     const lead = c.lead || `${w.title} by ${S.artist}${facts ? `: ${facts}` : ''}${coll ? `, from the ${coll.title} chapter` : ''}.`;
@@ -134,7 +134,7 @@ export function createSeo({ data, copy, imageUrl = () => null, ogImage = (key) =
       url,
       image: images,
       creator: { '@id': ID.artist },
-      artform: w.collection === 'murals' ? 'Mural' : 'Painting',
+      artform: w.print ? 'Print' : w.collection === 'murals' ? 'Mural' : 'Painting',
       artMedium: w.medium,
       genre: collById.get(w.collection)?.title,
       inLanguage: 'en',
@@ -155,7 +155,7 @@ export function createSeo({ data, copy, imageUrl = () => null, ogImage = (key) =
       Object.assign(node, {
         sku: `KALA-${w.plate || w.id}`,
         brand: { '@type': 'Brand', name: S.name },
-        category: 'Arts & Entertainment > Hobbies & Creative Arts > Artwork > Paintings',
+        category: w.print ? 'Arts & Entertainment > Hobbies & Creative Arts > Artwork > Posters, Prints, & Visual Artwork' : 'Arts & Entertainment > Hobbies & Creative Arts > Artwork > Paintings',
         itemCondition: 'https://schema.org/NewCondition',
         offers: {
           '@type': 'Offer',

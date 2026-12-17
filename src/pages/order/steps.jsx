@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import cx from '@/utils/cx';
-import { WORKS, getWork, isBuyable, metaLine, onSale, plateLabel, ratioOf } from '@/data/works';
+import { WORKS, countLabel, getWork, isBuyable, isPrint, metaLine, onSale, plateLabel, ratioOf } from '@/data/works';
 import SalePrice from '@/components/art/Price';
 import ShopCard from '@/components/art/ShopCard';
 import FrameOption from '@/components/art/FrameOption';
@@ -39,7 +39,7 @@ export function CartStep({ selection, onRemove, onContinue, pickError, notices =
     <div className="flex flex-col gap-6">
       <StepHeading step={1} title="Your cart">
         <p className="meta mt-2">
-          {items.length ? `${items.length} ${items.length === 1 ? 'original' : 'originals'}, each the only one there is.` : 'Nothing in your cart yet.'}
+          {items.length ? (items.some(isPrint) ? `${countLabel(items)} in your cart.` : `${countLabel(items)}, each the only one there is.`) : 'Nothing in your cart yet.'}
         </p>
       </StepHeading>
       {notices.map((text) => (
@@ -250,7 +250,7 @@ export function ReviewStep({ form, total, ack, ackError, phase, error, onAck, on
         </ol>
       </div>
       <Checkbox name="ack" checked={ack} disabled={busy} onChange={(e) => onAck(e.target.checked)} aria-invalid={ackError || undefined} aria-describedby={ackError ? 'oe-ack' : undefined}>
-        My details are correct, I understand each painting is a one-of-a-kind original, and I agree to the{' '}
+        My details are correct, I understand all sales are final, and I agree to the{' '}
         <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-link">
           Terms
         </a>{' '}

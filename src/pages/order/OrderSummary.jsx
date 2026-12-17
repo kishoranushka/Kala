@@ -1,5 +1,5 @@
 import cx from '@/utils/cx';
-import { cartTotals, formatINR, getWork } from '@/data/works';
+import { cartTotals, countLabel, formatINR, getWork, kindLabel } from '@/data/works';
 import { SALE } from '@/data/sale';
 import { FREE_FROM_TEXT, framePrice, toFreeShipping } from '@/data/shipping';
 import { useBag } from '@/context/BagContext';
@@ -70,7 +70,7 @@ export default function OrderSummary({ selection, framed: framedProp, canEdit, o
           {items ? 'Your order' : 'Order total'}
         </h2>
         <span aria-live="polite" className="meta tabular-nums">
-          {picked.length} {picked.length === 1 ? 'original' : 'originals'}
+          {countLabel(picked)}
         </span>
       </div>
       {items && picked.length === 0 && <p className="meta mt-5">Nothing chosen yet.</p>}
@@ -84,7 +84,7 @@ export default function OrderSummary({ selection, framed: framedProp, canEdit, o
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-display text-lg/[22px] font-medium">{w.title}</span>
                 <span className="meta text-[12px]!">
-                  Original · quantity 1{framed.includes(w.id) && framePrice(w) ? ` · framed + ${formatINR(framePrice(w))}` : ''}
+                  {kindLabel(w)} · quantity 1{framed.includes(w.id) && framePrice(w) ? ` · framed + ${formatINR(framePrice(w))}` : ''}
                 </span>
               </span>
               <span className="flex flex-col items-end gap-1">

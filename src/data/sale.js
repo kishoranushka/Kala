@@ -56,9 +56,9 @@ export const saleCovers = (id) => SALE.only === null || SALE.only.includes(Strin
 /* "₹ 12,000" / "3499" → rupees (0 if no price is set) */
 export const rupeesOf = (price) => Number(String(price ?? '').replace(/[^\d.]/g, '')) || 0;
 
-/* what a full price costs today (whole rupees) for painting `id` */
-export const discounted = (full, now = Date.now(), id) =>
-  saleActive(now) && saleCovers(id) && full >= 1 ? Math.max(1, Math.round((full * (100 - SALE.percent)) / 100)) : full;
+/* what a full price costs today (whole rupees) for painting `id`; prints (`print` true) are never on sale */
+export const discounted = (full, now = Date.now(), id, print = false) =>
+  !print && saleActive(now) && saleCovers(id) && full >= 1 ? Math.max(1, Math.round((full * (100 - SALE.percent)) / 100)) : full;
 
 /* "30 November" in India time, for banners */
 export const saleEndsLabel = () =>

@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import cx from '@/utils/cx';
-import { COLLECTIONS, getWork, pad2, ratioOf, worksIn } from '@/data/works';
+import { COLLECTIONS, formatINR, getWork, isBuyable, pad2, payValue, ratioOf, worksIn } from '@/data/works';
+
+const PRINT_SET = 'christmas-prints';
 import ArtworkCard from '@/components/art/ArtworkCard';
 import InverseSection from '@/components/sections/InverseSection';
 import PageTop from '@/components/sections/PageTop';
@@ -48,6 +50,9 @@ export default function CollectionPage() {
   const prev = COLLECTIONS[(index - 1 + COLLECTIONS.length) % COLLECTIONS.length];
   const next = COLLECTIONS[(index + 1) % COLLECTIONS.length];
   const lead = getWork(chapter.lead);
+  /* the Christmas chapter points to its print set (in the Prints collection) */
+  const set = chapter.id === 'christmas' ? getWork(PRINT_SET) : null;
+  const printSet = set && isBuyable(set) ? set : null;
   const works = worksIn(chapter.id);
   const available = works.filter((w) => w.status === 'available').length;
 
@@ -103,7 +108,10 @@ export default function CollectionPage() {
               </p>
               <SplitWords id="cw-h" text="Every work, *side* by side." className="heading-2 mt-5 font-light" />
             </div>
-            <TextLink to="/shop">See all works in the shop</TextLink>
+            <span className="flex flex-wrap gap-x-8 gap-y-3">
+              {printSet && <TextLink to={`/artwork/${printSet.id}`}>Prints of all eight · {formatINR(payValue(printSet))}</TextLink>}
+              <TextLink to="/shop">See all works in the shop</TextLink>
+            </span>
           </div>
           <div className="grid grid-cols-12 items-start gap-x-8 gap-y-24 max-lg:grid-cols-2 max-lg:gap-x-6 max-lg:gap-y-14 max-sm:grid-cols-1">
             {works.map((w, i) => (

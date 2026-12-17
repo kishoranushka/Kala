@@ -18,7 +18,7 @@ const LARGE_SIZE = /\bA[0-3]\b/i;
 
 /* 'small' | 'large' | null (no framing offered) */
 export function frameOf(w) {
-  if (!w) return null;
+  if (!w || w.print) return null; // prints are never framed
   const set = String(w.frameSize ?? '').trim().toLowerCase();
   if (set === 'none') return null;
   if (set === 'small' || set === 'large') return set;

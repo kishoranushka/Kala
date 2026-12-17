@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import cx from '@/utils/cx';
 import { CONTACT } from '@/data/site';
-import { WORKS, formatINR, getWork, isAvailable, isBuyable, onSale, payValue, plateLabel, priceValue, ratioOf } from '@/data/works';
+import { WORKS, formatINR, getWork, isAvailable, isBuyable, isPrint, onSale, payValue, plateLabel, priceValue, ratioOf } from '@/data/works';
 import { SALE, saleEndsLabel } from '@/data/sale';
 import SalePrice from '@/components/art/Price';
 import FrameOption from '@/components/art/FrameOption';
@@ -75,7 +75,7 @@ function StatusActions({ work, inBag, adding, onAdd, onOpenBag }) {
         {inBag ? (
           <>
             <Notice tone="ok" role="status">
-              This original is in your cart.
+              {isPrint(work) ? 'These prints are in your cart.' : 'This original is in your cart.'}
             </Notice>
             <Button block onClick={onOpenBag}>
               View Cart
@@ -99,7 +99,11 @@ function StatusActions({ work, inBag, adding, onAdd, onOpenBag }) {
         <TextLink to="/contact" data-cursor="talk" className="self-start">
           Ask a question about it
         </TextLink>
-        <p className="meta mt-1">One original, so there is only ever one. Add your details and pay securely on the order page.</p>
+        <p className="meta mt-1">
+          {isPrint(work)
+            ? 'Prints of my original paintings, so they don’t sell out. Add your details and pay securely on the order page.'
+            : 'One original, so there is only ever one. Add your details and pay securely on the order page.'}
+        </p>
       </>
     );
   }
@@ -342,11 +346,13 @@ function ArtworkView({ work }) {
                   Free delivery within India on orders of {FREE_FROM_TEXT} or more; {FEE_TEXT} for smaller orders. I pack every painting myself and hand it to a tracked courier within 7 working days of payment; tracking reaches you by SMS and email. Ordering from abroad? <Link to="/contact" className="font-semibold text-link">Write to me</Link>. <Link to="/shipping" className="font-semibold text-link">Shipping policy</Link>
                 </Disclosure>
                 <Disclosure title="Framing & care">
-                  It comes to you as described under Framing above
+                  {isPrint(work) ? 'The prints come to you unframed' : 'It comes to you as described under Framing above'}
                   {buyable && frameOf(work) ? `, or framed if you tick “Frame it for me” (${formatINR(framePrice(work))})` : ''}. Hang it out of direct sunlight and away from damp walls, kitchens and bathrooms. To clean, dust gently with a soft, dry cloth: no water or sprays on the paint. Works under glass can have the glass wiped with a barely damp cloth.
                 </Disclosure>
                 <Disclosure title="Returns">
-                  Each painting is a one-of-a-kind original, so all sales are final: no cancellations, returns or refunds once your order is confirmed. If it arrives damaged in transit, tell me within 48 hours with an unboxing video and I’ll repair or replace it. <Link to="/returns" className="font-semibold text-link">Returns policy</Link>
+                  {isPrint(work)
+                    ? 'All sales are final: no cancellations, returns or refunds once your order is confirmed. If the prints arrive damaged in transit, tell me within 48 hours with an unboxing video and I’ll replace them.'
+                    : 'Each painting is a one-of-a-kind original, so all sales are final: no cancellations, returns or refunds once your order is confirmed. If it arrives damaged in transit, tell me within 48 hours with an unboxing video and I’ll repair or replace it.'} <Link to="/returns" className="font-semibold text-link">Returns policy</Link>
                 </Disclosure>
               </div>
             </aside>

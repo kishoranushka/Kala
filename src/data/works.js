@@ -122,6 +122,16 @@ export const worksIn = (collectionId) => WORKS.filter((w) => w.collection === co
 export const availableWorks = () => WORKS.filter((w) => w.status === 'available');
 
 export const isAvailable = (w) => w.status === 'available';
+/* a print (`print: true` in the catalogue): never sells out, never on sale, no framing */
+export const isPrint = (w) => Boolean(w?.print);
+/* "Original" / "Prints", for cart lines */
+export const kindLabel = (w) => (isPrint(w) ? 'Prints' : 'Original');
+/* "2 originals", or "2 items" once prints are in the cart */
+export const countLabel = (works) => {
+  const n = works.length;
+  const word = works.some(isPrint) ? 'item' : 'original';
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+};
 
 /* "₹ 12,000" → 12000 (0 if no price is set) — the full price, before any sale */
 export const priceValue = (w) => rupeesOf(w?.price);
@@ -129,7 +139,7 @@ export const formatINR = (n) => `₹ ${Number(n).toLocaleString('en-IN')}`;
 /* can be bought online: available and has a real price */
 export const isBuyable = (w) => w.status === 'available' && priceValue(w) >= 1;
 /* what the buyer pays today (the sale price while a sale runs) */
-export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id) : priceValue(w));
+export const payValue = (w) => (isBuyable(w) ? discounted(priceValue(w), Date.now(), w.id, isPrint(w)) : priceValue(w));
 /* a buyable work whose price is cut right now */
 export const onSale = (w) => isBuyable(w) && payValue(w) < priceValue(w);
 /* the cart's money: paintings at today's price, the frames asked for (only where offered), delivery.

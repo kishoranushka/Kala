@@ -77,9 +77,13 @@ export const releaseHolds = (orderId) => rest(`/holds?order_id=${eq(orderId)}&so
 
 export const sellWorks = (orderId) => rest('/rpc/sell_works', { method: 'POST', body: { p_order: orderId } });
 
+/* sell_works marks every line of an order sold, prints too; prints never run out, so drop their rows again */
+export const unholdPrints = (ids) =>
+  ids.length ? rest(`/holds?work_id=${inList(ids)}`, { method: 'DELETE', prefer: 'return=minimal' }) : Promise.resolve();
+
 /* paintings of this order that another order bought first (a paid order that lost the race) */
 export async function lostWorks(order) {
-  const ids = (order.works || []).map((w) => w.id);
+  const ids = (order.works || []).filter((w) => !w.print).map((w) => w.id);
   if (order.status !== 'paid' || !ids.length) return [];
   const rows = await rest(`/holds?select=work_id&sold=is.true&work_id=${inList(ids)}&order_id=neq.${encodeURIComponent(order.id)}`);
   return (rows || []).map((r) => r.work_id);

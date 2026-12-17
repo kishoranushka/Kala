@@ -1,7 +1,7 @@
 /* Runs once per order, after Razorpay confirms the payment — from /api/verify (the buyer's browser)
    or /api/razorpay-webhook (Razorpay itself), whichever arrives first.
    pending → paid (only one caller wins), paintings marked sold, Shiprocket order, emails. */
-import { getOrder, sellWorks, updateOrder, updateWork } from './db.js';
+import { getOrder, sellWorks, unholdPrints, updateOrder, updateWork } from './db.js';
 import { configured as shiprocketConfigured, createOrder } from './shiprocket.js';
 import { artistAlert, customerConfirmation, customerMailConfigured, mailConfigured } from './mail.js';
 import { forgetCatalog, getCatalog } from './catalog.js';
@@ -37,13 +37,15 @@ export async function finalizeOrder(orderId, paymentId) {
 
   /* 1 · the paintings are now sold */
   let clash = [];
+  const prints = order.works.filter((w) => w.print).map((w) => w.id);
   try {
-    clash = (await sellWorks(order.id)) || [];
+    clash = ((await sellWorks(order.id)) || []).filter((id) => !prints.includes(id));
+    await unholdPrints(prints);
     if (clash.length) problems.push(`Paid, but another order had already taken: ${clash.join(', ')}. Contact the customer about a refund or alternative.`);
   } catch (err) {
     problems.push(`Couldn’t mark the paintings sold (${err.message}). Mark them Sold in the admin panel.`);
   }
-  await markSoldInCatalog(order.works.map((w) => w.id).filter((id) => !clash.includes(id)));
+  await markSoldInCatalog(order.works.filter((w) => !w.print).map((w) => w.id).filter((id) => !clash.includes(id)));
 
   /* 2 · the shipping order */
   let shiprocket;
