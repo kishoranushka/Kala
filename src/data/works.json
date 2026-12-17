@@ -42,6 +42,13 @@
       "title": "Christmas Edition",
       "lead": "christmas-edition",
       "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line, a single snowflake, a lamp post dressed in holly and a candy cane. Bright, happy and made to hang up every December."
+    },
+    {
+      "id": "prints",
+      "num": "VII",
+      "title": "Prints",
+      "lead": "christmas-prints",
+      "intro": "Prints of my paintings, for when you’d like the whole set on your wall. They’re clearly marked as prints; every painting itself stays one of a kind."
     }
   ],
   "works": [
@@ -1336,6 +1343,53 @@
           "scale": 2.4
         }
       ]
+    },
+    {
+      "id": "christmas-prints",
+      "plate": "44",
+      "title": "Christmas Edition: Set of 8 Prints",
+      "collection": "prints",
+      "status": "available",
+      "price": "₹ 500",
+      "medium": "Prints of acrylic paintings",
+      "size": "Set of 8, each 4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-prints-99e65f.webp",
+      "w": 1398,
+      "h": 686,
+      "alt": "Eight small square Christmas paintings in two rows: a tree on coral pink, three striped baubles on blue, red candles on yellow and sky blue, two wrapped gifts on green, three stockings on a line on lime green, a white snowflake on an indigo sky, a lamp post wrapped in holly with a red bow, and a red-and-white candy cane on cream",
+      "note": "All eight of my Christmas Edition paintings as prints, each the same 4 × 4 in as the canvases: the tree, the baubles, the candle, the gifts, Happiness Inside, A Wish, Lamplight & Holly and Christmas Candy. Pin them in a row, tuck them into cards, or frame your favourites.",
+      "details": [
+        {
+          "label": "Tree & baubles",
+          "origin": "0% 0%",
+          "scale": 2
+        },
+        {
+          "label": "Candle & gifts",
+          "origin": "100% 0%",
+          "scale": 2
+        },
+        {
+          "label": "Stockings & snow",
+          "origin": "0% 100%",
+          "scale": 2
+        },
+        {
+          "label": "Lamp & candy cane",
+          "origin": "100% 100%",
+          "scale": 2
+        }
+      ],
+      "frameSize": "none",
+      "print": true,
+      "ship": {
+        "breadth": 20,
+        "height": 3,
+        "length": 20,
+        "weight": 0.25
+      }
     }
   ]
 }
