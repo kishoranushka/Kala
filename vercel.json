@@ -3,7 +3,10 @@
   "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/artwork", "destination": "/shop", "permanent": false }],
+  "redirects": [
+    { "source": "/artwork", "destination": "/shop", "permanent": false },
+    { "source": "/artwork/christmas-edition", "destination": "/collections/christmas", "permanent": true }
+  ],
   "functions": {
     "api/admin.js": { "maxDuration": 30 }
   },

@@ -40,7 +40,7 @@
       "id": "christmas",
       "num": "VI",
       "title": "Christmas Edition",
-      "lead": "christmas-edition",
+      "lead": "christmas-gifts",
       "intro": "Small canvases painted for the season: a tree, baubles, candles, presents, stockings on a line, a single snowflake, a lamp post dressed in holly and a candy cane. Bright, happy and made to hang up every December."
     },
     {
@@ -1189,44 +1189,120 @@
       ]
     },
     {
-      "id": "christmas-edition",
-      "plate": "39",
-      "title": "Merry & Bright",
+      "id": "christmas-baubles",
+      "plate": "45",
+      "title": "Christmas Balls",
       "collection": "christmas",
-      "status": "available",
-      "price": "₹ 1,800",
+      "status": "sold",
+      "price": "₹ 533",
       "medium": "Acrylic on canvas board",
-      "size": "Set of 4, each 4 × 4 in",
+      "size": "4 × 4 in",
       "year": "2026",
       "framing": "Unframed",
-      "image": "christmas-edition-19b6f8.webp",
-      "w": 1400,
-      "h": 1400,
-      "alt": "Four small square Christmas paintings in a grid: a green Christmas tree on coral pink, three striped baubles in red, green and gold on snowy blue, two red candles with a flame on yellow and sky blue, and two wrapped gifts with gold ribbon on bright green",
-      "note": "A little Christmas set, sold together: a tree, three baubles, a lit candle and a stack of presents, each on its own small canvas in bright, happy colours. Hang them as a row of four, a square of four, or spread them around the house for the season.",
+      "image": "christmas-baubles-40b893.webp",
+      "w": 672,
+      "h": 672,
+      "alt": "Three Christmas baubles hanging from golden strings, in deep red, green and gold, each with white stripes and gold dots, on a snowy blue background",
+      "note": "Three baubles hanging on gold strings, red, green and gold, each striped in white and dotted in gold, with snow drifting down behind them in soft blue.",
       "details": [
         {
-          "label": "The tree",
-          "origin": "0% 0%",
-          "scale": 2.1
+          "label": "The red bauble",
+          "origin": "30% 40%",
+          "scale": 2.2
         },
         {
-          "label": "The baubles",
-          "origin": "100% 0%",
-          "scale": 2.1
-        },
-        {
-          "label": "The candle",
-          "origin": "0% 100%",
-          "scale": 2.1
-        },
-        {
-          "label": "The gifts",
-          "origin": "100% 100%",
-          "scale": 2.1
+          "label": "The gold bauble",
+          "origin": "55% 70%",
+          "scale": 2.2
         }
-      ],
-      "frameSize": "none"
+      ]
+    },
+    {
+      "id": "christmas-candle",
+      "plate": "46",
+      "title": "Ray of Hope",
+      "collection": "christmas",
+      "status": "sold",
+      "price": "₹ 533",
+      "medium": "Acrylic on canvas board",
+      "size": "4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-candle-4ca307.webp",
+      "w": 672,
+      "h": 672,
+      "alt": "Two red candles, one tall with a bright flame, in front of loose streaks of yellow and sky blue",
+      "note": "Two red candles, the tall one lit, glowing against streaks of yellow and sky blue. A small flame for the darkest time of the year.",
+      "details": [
+        {
+          "label": "The flame",
+          "origin": "55% 20%",
+          "scale": 2.4
+        },
+        {
+          "label": "The candles",
+          "origin": "45% 75%",
+          "scale": 2.2
+        }
+      ]
+    },
+    {
+      "id": "christmas-gifts",
+      "plate": "47",
+      "title": "Someone’s Wish",
+      "collection": "christmas",
+      "status": "available",
+      "price": "₹ 400",
+      "medium": "Acrylic on canvas board",
+      "size": "4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-gifts-1eeb5e.webp",
+      "w": 672,
+      "h": 672,
+      "alt": "Two wrapped gifts stacked on top of each other, a dark green box on a deep red one, both tied with gold ribbon and a bow, on a bright green background",
+      "note": "Two presents stacked one on the other, green on red, tied up in gold ribbon with a bow on top, on a bright, happy green. Somebody’s wish, wrapped and waiting.",
+      "details": [
+        {
+          "label": "The bow",
+          "origin": "50% 30%",
+          "scale": 2.4
+        },
+        {
+          "label": "The ribbon",
+          "origin": "50% 70%",
+          "scale": 2.2
+        }
+      ]
+    },
+    {
+      "id": "christmas-tree",
+      "plate": "39",
+      "title": "Christmas Tree",
+      "collection": "christmas",
+      "status": "sold",
+      "price": "₹ 533",
+      "medium": "Acrylic on canvas board",
+      "size": "4 × 4 in",
+      "year": "2026",
+      "framing": "Unframed",
+      "image": "christmas-tree-35fdfd.webp",
+      "w": 672,
+      "h": 672,
+      "alt": "A green Christmas tree dotted with small yellow lights, standing on a coral-pink background",
+      "note": "A little green tree on coral pink, its branches dabbed in layers of green with tiny yellow lights tucked in between. The simplest Christmas picture there is, and still my favourite.",
+      "details": [
+        {
+          "label": "The top",
+          "origin": "50% 25%",
+          "scale": 2.2
+        },
+        {
+          "label": "The lights",
+          "origin": "50% 65%",
+          "scale": 2.2
+        }
+      ]
     },
     {
       "id": "christmas-stockings",
